@@ -1,0 +1,108 @@
+{
+  "tool": "backtest-checks",
+  "version": "0.1.0",
+  "name": "best of 200 no edge",
+  "input_sha256": "2ce49085eb749f4cee0d891a255e29fc5c443fa4a26e6d95127f5b8ba784f73b",
+  "sample": {
+    "trades": 2000,
+    "days": 2000,
+    "first": "2016-01-04",
+    "last": "2023-09-01",
+    "mean_net_per_day": 0.00045795070000000034,
+    "mean_gross_per_day": 0.00047795069999999996,
+    "win_rate_days": 0.53
+  },
+  "trials": 200,
+  "config": {
+    "how": "mean",
+    "min_days": 30,
+    "min_t": 2.0,
+    "lags": null,
+    "block": null,
+    "draws": 5000,
+    "cost_stress": 1.5,
+    "drop_days": 3,
+    "min_dsr": 0.95,
+    "max_p": 0.05,
+    "seed": 0
+  },
+  "checks": {
+    "mean": {
+      "status": "pass",
+      "rule": "t of the daily mean >= 2",
+      "values": {
+        "t": 2.085587746814953,
+        "lags": 7
+      }
+    },
+    "bootstrap": {
+      "status": "pass",
+      "rule": "95% interval of the daily mean is above 0",
+      "values": {
+        "low": 4.2759744500000415e-05,
+        "high": 0.0008942910656249998
+      }
+    },
+    "costs": {
+      "status": "pass",
+      "rule": "mean stays above 0 with costs x1.5",
+      "values": {
+        "mean": 0.00044795070000000004,
+        "break_even_multiple": 23.897534999999994
+      }
+    },
+    "periods": {
+      "status": "fail",
+      "rule": "both halves of the sample are above 0",
+      "values": {
+        "first_half": -2.0112299999999665e-05,
+        "second_half": 0.0009360137000000003,
+        "years_positive": 4,
+        "years": 8,
+        "by_year": {
+          "2016": -4.2313961538461265e-05,
+          "2017": -0.0004247840384615381,
+          "2018": -1.8724099616857815e-05,
+          "2019": 0.0004480132950191573,
+          "2020": -0.0002455066030534347,
+          "2021": 0.0007659855555555558,
+          "2022": 0.002004391,
+          "2023": 0.0015346356571428576
+        }
+      }
+    },
+    "best_days": {
+      "status": "pass",
+      "rule": "mean stays above 0 without the best 3 days",
+      "values": {
+        "mean": 0.0004119879569354035
+      }
+    },
+    "many_tries": {
+      "status": "fail",
+      "rule": "deflated Sharpe >= 0.95 after 200 tries",
+      "values": {
+        "dsr": 0.2444021717624385
+      }
+    },
+    "placebo": {
+      "status": "not_run",
+      "rule": "no placebo returns were given",
+      "values": {}
+    },
+    "random_timing": {
+      "status": "not_run",
+      "rule": "no random-timing comparison was given",
+      "values": {}
+    }
+  },
+  "failed": [
+    "periods",
+    "many_tries"
+  ],
+  "not_run": [
+    "placebo",
+    "random_timing"
+  ],
+  "verdict": "fail"
+}
