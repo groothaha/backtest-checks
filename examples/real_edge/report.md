@@ -5,7 +5,7 @@
 | Check | Result | Rule | Numbers |
 |---|---|---|---|
 | mean | pass | t of the daily mean >= 2 | t 5.154, lags 7 |
-| bootstrap | pass | 95% interval of the daily mean is above 0 | low 0.0006946, high 0.001538 |
+| bootstrap | pass | 95% interval of the daily mean is above 0 | low 0.0006916, high 0.001541 |
 | costs | pass | mean stays above 0 with costs x1.5 | mean 0.001071, break_even_multiple 12.21 |
 | periods | pass | both halves of the sample are above 0 | first_half 0.001448, second_half 0.000793, years_positive 8, years 8 |
 | best_days | pass | mean stays above 0 without the best 3 days | mean 0.001072 |

@@ -1,6 +1,6 @@
 {
   "tool": "backtest-checks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "look ahead",
   "input_sha256": "af4e824750b5414d652c5ceffec7fb7e7f6555f7c96295ec7b07e56c61a77a4c",
   "sample": {
@@ -31,7 +31,7 @@
       "status": "pass",
       "rule": "t of the daily mean >= 2",
       "values": {
-        "t": 52.3914097600279,
+        "t": 52.391409760027905,
         "lags": 7
       }
     },
@@ -39,8 +39,8 @@
       "status": "pass",
       "rule": "95% interval of the daily mean is above 0",
       "values": {
-        "low": 0.0006927324593750009,
-        "high": 0.0007471182106250025
+        "low": 0.0006929747793750013,
+        "high": 0.0007472225426250024
       }
     },
     "costs": {

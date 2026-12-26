@@ -4,6 +4,6 @@ from .data import daily, load_returns
 from .nulls import circular_shift_null
 from .report import to_markdown, write
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["Config", "check", "daily", "load_returns", "circular_shift_null",
            "to_markdown", "write", "__version__"]

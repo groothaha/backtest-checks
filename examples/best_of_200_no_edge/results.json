@@ -1,6 +1,6 @@
 {
   "tool": "backtest-checks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "best of 200 no edge",
   "input_sha256": "2ce49085eb749f4cee0d891a255e29fc5c443fa4a26e6d95127f5b8ba784f73b",
   "sample": {
@@ -39,8 +39,8 @@
       "status": "pass",
       "rule": "95% interval of the daily mean is above 0",
       "values": {
-        "low": 4.2759744500000415e-05,
-        "high": 0.0008942910656249998
+        "low": 4.10590140000001e-05,
+        "high": 0.0008925044802500002
       }
     },
     "costs": {
@@ -82,7 +82,7 @@
       "status": "fail",
       "rule": "deflated Sharpe >= 0.95 after 200 tries",
       "values": {
-        "dsr": 0.2444021717624385
+        "dsr": 0.24440217176243853
       }
     },
     "placebo": {

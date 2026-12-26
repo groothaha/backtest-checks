@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "backtest-checks"
-version = "0.1.0"
+version = "0.2.0"
 description = "Checks a table of backtest returns for common reasons a result is not real"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -139,7 +139,7 @@ def test_command_line_and_files_are_reproducible(tmp_path, capsys):
         main([str(f), "--trials", "5", "--out", str(tmp_path / d)])
     assert (tmp_path / "a/results.json").read_bytes() == (tmp_path / "b/results.json").read_bytes()
     saved = json.loads((tmp_path / "a/results.json").read_text())
-    assert saved["version"] == "0.1.0" and len(saved["input_sha256"]) == 64
+    assert saved["version"] == "0.2.0" and len(saved["input_sha256"]) == 64
     assert "many_tries" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         main([str(f)])

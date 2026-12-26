@@ -1,6 +1,6 @@
 {
   "tool": "backtest-checks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "real edge",
   "input_sha256": "e76cae9f5c5925d3f775d315744237bec1009f1caa5bed20a5938e533fa978f2",
   "sample": {
@@ -39,8 +39,8 @@
       "status": "pass",
       "rule": "95% interval of the daily mean is above 0",
       "values": {
-        "low": 0.0006945507988749991,
-        "high": 0.0015383544232499978
+        "low": 0.0006916487684999995,
+        "high": 0.0015412987458749978
       }
     },
     "costs": {

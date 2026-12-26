@@ -1,6 +1,6 @@
 {
   "tool": "backtest-checks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "edge smaller than costs",
   "input_sha256": "0fa6b52c92906aa7ddd3e1d6022eb8ca562daac2203722adf727df4769525055",
   "sample": {
@@ -31,7 +31,7 @@
       "status": "fail",
       "rule": "t of the daily mean >= 2",
       "values": {
-        "t": -0.3974226666070279,
+        "t": -0.39742266660702785,
         "lags": 7
       }
     },
@@ -39,8 +39,8 @@
       "status": "fail",
       "rule": "95% interval of the daily mean is above 0",
       "values": {
-        "low": -9.987682300000006e-05,
-        "high": 6.737967487499993e-05
+        "low": -0.00010001639887499999,
+        "high": 6.726567487499992e-05
       }
     },
     "costs": {

@@ -51,7 +51,7 @@ Share of made-up strategies that pass, over 5 years of daily returns (1,000 runs
 | 2 | 99.7% | 91.0% | 69.0% |
 | 2.5 | 99.9% | 99.0% | 94.9% |
 
-Taking the best of 50 strategies that have no edge, 65.7% pass if the search is hidden and 0.1% pass if it is stated.
+Taking the best of 50 strategies that have no edge, 66.0% pass if the search is hidden and 0.1% pass if it is stated.
 
 The table also shows the price of this: **the tool is strict**. A real strategy with a Sharpe of 1 usually fails after 10 tries on 5 years of data. A fail means "not shown", not "no edge".
 
