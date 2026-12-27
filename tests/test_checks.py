@@ -21,7 +21,7 @@ def test_no_edge_is_almost_always_rejected():
 
 
 def test_a_clear_edge_usually_passes():
-    rng = np.random.default_rng(11)   # yearly Sharpe about 2.2 after costs, 5 years
+    rng = np.random.default_rng(11)  # yearly Sharpe about 2.2 after costs, 5 years
     passed = sum(check(table(rng.normal(.0015, .01, 1260)), 10, config=FAST)["verdict"] == "pass" for _ in range(200))
     assert passed / 200 >= 0.80
 
@@ -56,7 +56,7 @@ def test_trades_on_the_same_day_are_not_independent():
 def test_each_check_catches_its_own_problem():
     rng = np.random.default_rng(14)
     noise = rng.normal(0, .002, 1000); noise -= noise.mean()
-    thin = check(table(noise + .0005, .0004), 1, config=FAST)              # edge smaller than 1.5x costs
+    thin = check(table(noise + .0005, .0004), 1, config=FAST)  # edge smaller than 1.5x costs
     assert "costs" in thin["failed"]
     assert thin["checks"]["costs"]["values"]["break_even_multiple"] == pytest.approx(1.25)
     decay = noise.copy(); decay[:500] += .002; decay[500:] -= .0005

@@ -66,6 +66,4 @@ The table also shows the price of this: **the tool is strict**. A real strategy 
 
 `pip install .[test] && pytest` checks formulas by hand calculation and simulation, and checks that each rule catches the problem it was made for.
 
-AI tools were used to write the code and draft the text.
-
 Newey and West (1987), *Econometrica* 55. Bailey and López de Prado (2014), "The Deflated Sharpe Ratio", *Journal of Portfolio Management* 40.

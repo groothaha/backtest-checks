@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "backtest-checks"
 version = "0.2.0"
-description = "Checks a table of backtest returns for common reasons a result is not real"
+description = "Common-sense checks that a backtest's returns are not luck, costs or selection"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

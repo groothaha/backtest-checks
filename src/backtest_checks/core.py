@@ -10,16 +10,16 @@ from .data import daily, load_returns
 @dataclass(frozen=True)
 class Config:
     """Pass rules. Fix these before looking at the result."""
-    how: str = "mean"            # how trades of one day are combined
-    min_days: int = 30           # below this nothing is judged
+    how: str = "mean"  # how trades of one day are combined
+    min_days: int = 30  # below this nothing is judged
     min_t: float = 2.0
-    lags: int | None = None      # at least the holding period if trades overlap
-    block: int | None = None     # bootstrap block length in days
+    lags: int | None = None  # at least the holding period if trades overlap
+    block: int | None = None  # bootstrap block length in days
     draws: int = 5000
-    cost_stress: float = 1.5     # costs are multiplied by this
-    drop_days: int = 3           # best days removed
+    cost_stress: float = 1.5  # costs get multiplied by this
+    drop_days: int = 3  # best days removed
     min_dsr: float = 0.95
-    max_p: float = 0.05          # for the random-timing comparison
+    max_p: float = 0.05  # for the random-timing comparison
     seed: int = 0
 
 
@@ -58,7 +58,7 @@ def check(returns, trials, placebo=None, null=None, config=None):
         low, high = stats.block_bootstrap_ci(x, cfg.block, cfg.draws, seed=cfg.seed)
         add("bootstrap", low > 0, "95% interval of the daily mean is above 0", low=low, high=high)
 
-        paid = d["cost"].clip(lower=0)                     # a rebate is income, so it is not stressed
+        paid = d["cost"].clip(lower=0)  # a rebate is income, so it is not stressed
         income = net + paid
         stressed = float((income - cfg.cost_stress * paid).mean())
         if paid.any():

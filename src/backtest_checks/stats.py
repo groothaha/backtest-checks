@@ -16,7 +16,6 @@ def _is_zero(var, x):
     """True if a variance is only rounding noise next to the size of the data."""
     return var <= (1e-12 * np.abs(x).max()) ** 2
 
-
 def nw_tstat(x, lags=None):
     """t of the mean, corrected for autocorrelation (Newey-West, 1987)."""
     x = np.asarray(x, float)
@@ -38,7 +37,7 @@ def block_bootstrap_ci(x, block=None, draws=5000, level=0.95, seed=0):
     block = min(block or round(n ** (1 / 3)), n)
     full, rest = divmod(n, block)
     c = np.cumsum(np.r_[0, x, x[:block]])
-    sums = lambda k: c[k : k + n] - c[:n]          # sum of the k values after every start
+    sums = lambda k: c[k : k + n] - c[:n]  # sum of the k values after every start
     pick = np.random.default_rng(seed).integers(0, n, (draws, full + 1))
     means = (sums(block)[pick[:, 1:]].sum(1) + sums(rest)[pick[:, 0]]) / n
     return tuple(map(float, np.quantile(means, [(1 - level) / 2, (1 + level) / 2])))
